@@ -48,8 +48,6 @@ This project provides a structured ticket routing and monitoring system that:
 
 ## Project Structure
 
-## Project Structure
-
 omnichannel-support-routing-system/
 │
 ├── app.py
