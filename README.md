@@ -113,8 +113,6 @@ The routing simulation follows these steps:
 
 ## Sample Simulation Results
 
-## Sample Simulation Results
-
 The current generated dataset contains:
 
 | Metric | Result |
