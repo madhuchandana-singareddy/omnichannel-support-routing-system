@@ -1,11 +1,12 @@
 
-# AI-Powered Customer Support Ticket Routing & SLA Management System
-
+# Omnichannel Customer Support Ticket Routing & SLA Management System
 ## Project Overview
 
-The AI-Powered Customer Support Ticket Routing & SLA Management System is designed to organize customer support tickets and assign them to suitable agents based on ticket intent, priority, language, agent skills, and available capacity.
+The Omnichannel Customer Support Ticket Routing & SLA Management System is a Python-based application designed to manage and simulate customer support ticket assignments.
 
-The system also tracks Service Level Agreement (SLA) events, monitors ticket status, and provides dashboards for analyzing routing and support performance.
+It routes tickets based on predefined intent-to-skill mapping, priority, customer language, agent skills, and agent capacity. When no eligible agent is available, tickets are maintained in an overflow queue for later processing.
+
+The application uses SQLite for data storage and Streamlit, Pandas, and Plotly to provide dashboards for monitoring ticket routing, agent workload, overflow queues, SLA events, and performance metrics.
 
 ## Problem Statement
 
@@ -24,17 +25,18 @@ This project provides a structured ticket routing and monitoring system that:
 - Displays operational insights through dashboards.
 
 ## Key Features
-
-- Ticket and customer data management
-- Multi-channel support
-- Intent and priority-based routing
-- Agent skill and language matching
-- Agent workload and capacity monitoring
-- Overflow queue management
-- SLA tracking and monitoring
-- Routing simulation
-- Dashboard and performance reporting
-
+- Customer support ticket and customer data management
+- Multi-channel ticket records (Email, Chat, and Phone)
+- Rule-based ticket intent and priority handling
+- Agent skill and language-based matching
+- Agent workload and capacity validation
+- Automated ticket routing simulation
+- Overflow queue management for unassigned tickets
+- SLA event tracking and monitoring
+- Ticket status and priority analytics
+- Agent workload and performance dashboards
+- Database validation and duplicate assignment checks
+-
 ## Technology Stack
 
 - **Programming:** Python
@@ -46,11 +48,17 @@ This project provides a structured ticket routing and monitoring system that:
 
 ## Project Structure
 
-```text
-YottaFlex_Customer_Support_AI/
+## Project Structure
+
+omnichannel-support-routing-system/
 │
 ├── app.py
 ├── simulation_router.py
+├── generate_tickets.py
+├── generate_messages.py
+├── generate_assignments.py
+├── generate_sla_events.py
+├── validate_database.py
 ├── requirements.txt
 ├── README.md
 │
@@ -63,17 +71,15 @@ YottaFlex_Customer_Support_AI/
 │   └── json/
 │
 ├── dashboards/
-├── documentation/
-├── src/
-├── tests/
+│   └── routing_dashboard.py
 │
-├── generate_master_data.py
-├── generate_tickets.py
-├── generate_messages.py
-├── generate_assignments.py
-├── generate_sla_events.py
-└── validate_database.py
-```
+├── documentation/
+│
+├── src/
+│   ├── init_db.py
+│   └── ticket_router.py
+│
+└── tests/
 
 ## Database
 
@@ -107,22 +113,28 @@ The routing simulation follows these steps:
 
 ## Sample Simulation Results
 
-The current sample project contains:
+## Sample Simulation Results
 
-- 5,000 tickets
-- 20,000 messages
-- 100 agents
-- 5,000 initial SLA records
-
-Sample SLA results:
+The current generated dataset contains:
 
 | Metric | Result |
 |---|---:|
-| SLA Met | 4,376 |
-| SLA Breached | 624 |
-| SLA Compliance | 87.52% |
+| Total Tickets | 5,000 |
+| Total Messages | 20,000 |
+| Total Agents | 100 |
+| Active Simulation Assignments | 185 |
+| Completed Simulation Assignments | 1 |
+| Simulated Overflow Tickets | 186 |
+| Waiting Overflow Tickets | 17 |
 
-These are results from the current generated dataset and simulation, not live production metrics.
+### Validation Results
+
+- Agent capacity validation: PASS
+- Duplicate simulation assignment check: PASS
+- Database foreign key validation: PASS
+- Database consistency validation: PASS
+
+The simulation results are based on the generated dataset and local SQLite database. They do not represent live production activity.
 
 ## Installation and Execution
 

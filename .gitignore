@@ -12,5 +12,5 @@ venv/
 *.log
 *.bak
 
-!database/support_system.db
 src/ticket_router backup.py
+dashboards/routing_dashboard_backup.py
